@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-version="1d9640a929">
+<html lang="en" data-version="79674276a6">
 <head>
 <meta charset="utf-8">
 <title>Rivertown Bridges</title>
@@ -27,7 +27,7 @@
    copied aside first (the last three are kept under "bridge-spare"), so a bad update can be undone.
    Old, plain JavaScript on purpose: it must run on Safari 15. */
 (function(){
- var V='1d9640a929';
+ var V='79674276a6';
  try{var L=window.localStorage,was=L.getItem('bridge-site');
   if(was!==V){var k={},n=0;
    for(var i=0;i<L.length;i++){var q=L.key(i);if(/^(p\d+:)?bridge-/.test(q)&&!/\.b$/.test(q)&&q!=='bridge-spare'&&q!=='bridge-site'){k[q]=L.getItem(q);n++}}
@@ -268,6 +268,7 @@ body:not(.keys) #modal :focus{outline:none}body:not(.keys) #modal .ask .yes{outl
 </style>
 </head>
 <body>
+<div id="boot" role="status" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:999;background:#ffc93c;color:#2b2140;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 26px/1.3 ui-rounded,system-ui,sans-serif;text-align:center"><svg viewBox="0 0 120 60" width="180" height="90" aria-hidden="true"><path d="M0 26H120" stroke="#5a5470" stroke-width="7"/><path d="M30 28V56M60 28V56M90 28V56" stroke="#a8672f" stroke-width="6"/><path d="M40 21V12H56L62 5H76L82 21Z" fill="#e8482c" stroke="#2b2140" stroke-width="2.500" stroke-linejoin="round"/><circle cx="50" cy="21" r="5" fill="#2b2140"/><circle cx="73" cy="21" r="5" fill="#2b2140"/></svg>Rivertown Bridges<span style="font-size:17px;font-weight:500">Loading&hellip;</span></div>
 <main id="main"></main>
 <div id="hand" aria-hidden="true"><b></b><i><svg viewBox="0 0 48 60" width="54" height="68"><path d="M17 5.500a5.500 5.500 0 0 1 11 0V24c1-2 8.500-2 9 2 1.500-2 7-1.500 7.500 2.500V41c0 9-5 16-14 16h-5c-6 0-9.500-3-12.500-8L4.500 36.500c-2.500-4.500 3-8.500 6.500-5L17 38Z" fill="#fff" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/><path d="M28 24v9M37 27v7" stroke="#2b2140" stroke-width="2.400" stroke-linecap="round"/></svg></i></div>
 <div id="modal"></div>
@@ -278,6 +279,7 @@ body:not(.keys) #modal :focus{outline:none}body:not(.keys) #modal .ask .yes{outl
  var errs=[],shown=false;
  window.__started=function(){var c=document.querySelector('.col.on .panel');return !!(c&&c.children.length)};
  function show(){if(shown||window.__started())return;shown=true;var o=document.getElementById('oops'),v=/(?:Version|Chrome|Firefox)\/([\d.]+)/.exec(navigator.userAgent)||[];
+  var bt=document.getElementById('boot');if(bt)bt.parentNode.removeChild(bt);
   o.hidden=false;o.textContent='';
   function add(t,x){var e=document.createElement(t);e.textContent=x;o.appendChild(e);return e}
   add('h2','The game could not start');add('p','Try again first. If this stays, a grown-up can send this message to whoever shared the game.');
@@ -2934,7 +2936,7 @@ const Album=(()=>{let home=null,scr={},shown=0,timer=0;
  /* an update of the page in the middle of a replay hands back the real game, never the replay */
  const snap=()=>home&&({long:!!home.long,wild:!!home.wild,jobs:!!home.jobs,free:!!home.free,made:S.made,S:{...S,rec:1,lv:home.lv,via:home.via,modal:0},g:null});
  return {page,watchIt,leave,snap,slides,pages:()=>pages(E())}})();
-const hot=window.claude?.hot,boot=d=>{if(d&&d.long)toLong();if(d&&d.wild!=null&&!!d.wild!==!!mem.wild)d.wild?toWild():toYears();if(d&&d.jobs)toJobs();if(d&&d.free)toFree(d.made);if(d&&d.S){Object.assign(S,d.S,{lapse:0,reset:null,modal:0,hop:null,cheer:0});if(d.g&&d.g.N&&!d.g.trip){g=d.g;edge(g.i);if(g.phase==='age')look();else if(g.phase!=='plan'&&g.phase!=='look')replan()}}else if(Save.players().list.length>1)S.modal=11;draw()};
+const hot=window.claude?.hot,boot=d=>{if(d&&d.long)toLong();if(d&&d.wild!=null&&!!d.wild!==!!mem.wild)d.wild?toWild():toYears();if(d&&d.jobs)toJobs();if(d&&d.free)toFree(d.made);if(d&&d.S){Object.assign(S,d.S,{lapse:0,reset:null,modal:0,hop:null,cheer:0});if(d.g&&d.g.N&&!d.g.trip){g=d.g;edge(g.i);if(g.phase==='age')look();else if(g.phase!=='plan'&&g.phase!=='look')replan()}}else if(Save.players().list.length>1)S.modal=11;draw();const w=document.getElementById('boot');if(w)w.remove()};
 hot?.snapshot?.(()=>Album.snap()||({long:!!mem.long,wild:!!mem.wild,jobs:!!mem.jobs,free:!!mem.free,made:S.made,S:{...S},g:g&&cl({...g,R:null,rec:null,brk:null})}));
 S.lv=Math.max(0,todo());
 /* the viewer hands back an open game after an update. If it doesn't answer soon, start without it */
