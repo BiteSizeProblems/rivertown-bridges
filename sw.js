@@ -2,7 +2,7 @@
    A new version downloads completely in the background, and is then marked as the one to use.
    The next time the game is opened, it opens that one. A game being played is never swapped,
    and this file never touches saved games. */
-var VERSION='1201677ed4',PRE='bridge-game-',NAME=PRE+VERSION,MARK='bridge-current',FILES=["index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/fredoka.woff2", "fonts/newsreader-italic.woff2", "fonts/newsreader.woff2", "fonts/overpass.woff2"];
+var VERSION='c809912a95',PRE='bridge-game-',NAME=PRE+VERSION,MARK='bridge-current',FILES=["index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/fredoka.woff2", "fonts/newsreader-italic.woff2", "fonts/newsreader.woff2", "fonts/overpass.woff2"];
 function current(){return caches.open(MARK).then(function(c){return c.match('current')}).then(function(r){return r?r.text():NAME})}
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(NAME).then(function(c){return Promise.all(FILES.map(function(f){
